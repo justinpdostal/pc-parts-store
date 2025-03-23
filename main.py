@@ -1,11 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 import sqlite3
-from werkzeug.security import generate_password_hash, check_password_hash
-
 app = Flask(__name__, static_folder="statics", static_url_path="/statics")
 app.secret_key = 'your_secret_key'
-from flask import Flask, render_template, request, redirect, url_for, session, flash
-import sqlite3
 
 def initialize_database():
     conn = sqlite3.connect('computerDatabase.db')
