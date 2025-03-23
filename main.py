@@ -44,7 +44,7 @@ def login():
 def signup():
     if request.method == 'POST':
         username = request.form['username']
-        password = request.form['password']  # Plain text
+        password = request.form['password']  
         first_name = request.form['first_name']
         last_name = request.form['last_name']
         
@@ -74,20 +74,14 @@ def homepage():
         JOIN inventory i ON p.part_id = i.part_id
         WHERE (i.quantity - i.reserved) > 0
         ORDER BY available ASC
-        LIMIT 10  
-    ''').fetchall()
+        LIMIT 10 ''').fetchall()
     
     categories = conn.execute('SELECT * FROM categories').fetchall()
     conn.close()
 
     cart = session.get('cart', {})
     cart_items_count = sum(cart.values()) if cart else 0
-
-    return render_template('homepage.html',
-                         popular_items=popular_items,
-                         categories=categories,
-                         cart_items_count=cart_items_count)
-
+    return render_template('homepage.html',popular_items=popular_items,categories=categories,cart_items_count=cart_items_count)
 
 
 @app.route('/logout', methods=['POST'])
@@ -104,8 +98,7 @@ def category(category_id):
         SELECT parts.*, inventory.quantity, inventory.reserved 
         FROM parts 
         JOIN inventory ON parts.part_id = inventory.part_id
-        WHERE category_id = ?
-    ''', (category_id,)).fetchall()
+        WHERE category_id = ?''', (category_id,)).fetchall()
     conn.close()
     return render_template('parts.html', 
                          parts=parts, 
@@ -119,12 +112,9 @@ def search():
         SELECT parts.*, inventory.quantity, inventory.reserved 
         FROM parts 
         JOIN inventory ON parts.part_id = inventory.part_id
-        WHERE part_name LIKE ?
-    ''', ('%'+query+'%',)).fetchall()
+        WHERE part_name LIKE ?''', ('%'+query+'%',)).fetchall()
     conn.close()
-    return render_template('search_results.html', 
-                         results=results, 
-                         query=query)
+    return render_template('search_results.html', results=results, query=query)
 
 @app.route('/add_to_cart/<int:part_id>', methods=['POST'])
 def add_to_cart(part_id):
@@ -135,9 +125,7 @@ def add_to_cart(part_id):
     quantity = int(request.form['quantity'])
     conn = get_db_connection()
     try:
-        inventory = conn.execute('''
-            SELECT quantity, reserved FROM inventory WHERE part_id = ?
-        ''', (part_id,)).fetchone()
+        inventory = conn.execute('''SELECT quantity, reserved FROM inventory WHERE part_id = ?''', (part_id,)).fetchone()
         available = inventory['quantity'] - inventory['reserved']
         
         if quantity <= 0:
@@ -145,10 +133,7 @@ def add_to_cart(part_id):
         elif quantity > available:
             flash(f'Only {available} available', 'error')
         else:
-            conn.execute('''
-                UPDATE inventory SET reserved = reserved + ? 
-                WHERE part_id = ?''', (quantity, part_id))
-            
+            conn.execute('''UPDATE inventory SET reserved = reserved + ? WHERE part_id = ?''', (quantity, part_id))
             if 'cart' not in session:
                 session['cart'] = {}
             session['cart'][str(part_id)] = session['cart'].get(str(part_id), 0) + quantity
@@ -186,14 +171,11 @@ def view_cart():
     'image_url': part['image_url'],  # Add this line
     'quantity': quantity,
     'total': part['price'] * quantity,
-    'max_quantity': part['quantity'] - part['reserved'] + quantity
-})
+    'max_quantity': part['quantity'] - part['reserved'] + quantity})
            
-            total_price += part['price'] * quantity
+    total_price += part['price'] * quantity
     conn.close()
-    return render_template('cart.html', 
-                         cart_items=cart_items, 
-                         total_price=total_price)
+    return render_template('cart.html', cart_items=cart_items, total_price=total_price)
 
 @app.route('/update_cart/<int:part_id>', methods=['POST'])
 def update_cart(part_id):
@@ -212,13 +194,8 @@ def update_cart(part_id):
         if new_quantity > available:
             flash('Not enough stock available', 'error')
         else:
-            # Update reserved quantity
-            conn.execute('''
-                UPDATE inventory 
-                SET reserved = reserved - ? + ? 
-                WHERE part_id = ?''', 
+            conn.execute('''UPDATE inventory SET reserved = reserved - ? + ? WHERE part_id = ?''', 
                 (session['cart'].get(str(part_id), 0), new_quantity, part_id))
-            
             session['cart'][str(part_id)] = new_quantity
             session.modified = True
             conn.commit()
@@ -239,9 +216,7 @@ def remove_from_cart(part_id):
     try:
         quantity = session['cart'].get(str(part_id), 0)
         if quantity > 0:
-            conn.execute('''
-                UPDATE inventory SET reserved = reserved - ? 
-                WHERE part_id = ?''', (quantity, part_id))
+            conn.execute('''UPDATE inventory SET reserved = reserved - ? WHERE part_id = ?''', (quantity, part_id))
             session['cart'].pop(str(part_id), None)
             session.modified = True
             conn.commit()
@@ -257,30 +232,17 @@ def remove_from_cart(part_id):
 def checkout():
     conn = get_db_connection()
     try:
-        # Create main order record
-        conn.execute('''
-            INSERT INTO orders (username)
-            VALUES (?)
-        ''', (session['user'],))
+        conn.execute('''INSERT INTO orders (username)VALUES (?)''', (session['user'],))
         
-        # Get the new order ID
         order_id = conn.execute('SELECT last_insert_rowid()').fetchone()[0]
-        
-        # Process all cart items
+    
+    
         for part_id, quantity in session.get('cart', {}).items():
-            # Update inventory
-            conn.execute('''
-                UPDATE inventory 
-                SET quantity = quantity - ?,
-                    reserved = reserved - ? 
-                WHERE part_id = ?''', 
-                (quantity, quantity, part_id))
+
+            conn.execute('''UPDATE inventory SET quantity = quantity - ?,reserved = reserved - ? WHERE part_id = ?''', 
+                        (quantity, quantity, part_id))
             
-            # Add order details
-            conn.execute('''
-                INSERT INTO order_details (order_id, part_id, quantity)
-                VALUES (?, ?, ?)''',
-                (order_id, part_id, quantity))
+            conn.execute('''INSERT INTO order_details (order_id, part_id, quantity)VALUES (?, ?, ?)''',(order_id, part_id, quantity))
         
         conn.commit()
         session.pop('cart', None)
@@ -313,10 +275,8 @@ def order_history():
         JOIN order_details od ON o.order_id = od.order_id
         JOIN parts p ON od.part_id = p.part_id
         WHERE o.username = ?
-        ORDER BY o.order_date {sort_order.upper()}
-    ''', (session['user'],)).fetchall()
+        ORDER BY o.order_date {sort_order.upper()}''', (session['user'],)).fetchall()
     
-    # Group items by order
     grouped_orders = {}
     for order in orders:
         key = (order['order_id'], order['order_date'])
@@ -325,11 +285,7 @@ def order_history():
         grouped_orders[key].append(order)
     
     conn.close()
-    return render_template('orders.html', 
-                         orders=grouped_orders,
-                         sort_order=sort_order)
-    
-   
+    return render_template('orders.html', orders=grouped_orders,sort_order=sort_order)   
 
 if __name__ == '__main__':
     app.run(debug=True)
