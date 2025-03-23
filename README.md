@@ -29,7 +29,7 @@ You have to complete most of the requirements for a level before you qualify for
 ### Bare Minimum earns you 50%
 - [ X] The user can see all the products the store sells; minimum of 10 products.
 - [ X] The user can see all the products in a specific category; minimum of 3 categories.
-- [ ] Database schema and scripts to create and populate the tables.
+- [X] Database schema and scripts to create and populate the tables.
   - [X ] This must be kept in the `store_schema.sql` file.
 - [X ] Minimal web interface: web page does not look professional, minimal styling, no form checks.
 
