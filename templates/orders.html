@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History - Computer Parts Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+        .order-group {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .order-header {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .order-id {
+            font-size: 1.3em;
+            color: #333;
+            margin: 0;
+        }
+        .order-date {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .order-item {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .order-image {
+            flex: 0 0 120px;
+            height: 90px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .order-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .order-item-info {
+            flex: 1;
+        }
+        .order-item-name {
+            margin: 0 0 8px 0;
+            color: #333;
+        }
+        .order-item-details {
+            display: flex;
+            gap: 15px;
+            color: #666;
+        }
+        .order-total {
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+        }
+        .total-amount {
+            font-size: 1.2em;
+            color: #333;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 20px;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #5a6268;
+        }
+        .sort-toggle {
+            margin: 20px 0;
+            text-align: right;
+        }
+        .sort-btn {
+            padding: 8px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .sort-btn:hover {
+            background-color: #0069d9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Order History</h1>
+        <a href="{{ url_for('homepage') }}" class="back-link">← Back to Home</a>
+    </header>
+    <div class="container">
+        <div class="sort-toggle">
+            <form action="{{ url_for('order_history') }}" method="GET">
+                <input type="hidden" name="sort" value="{{ 'asc' if sort_order == 'desc' else 'desc' }}">
+                <button type="submit" class="sort-btn">
+                    {% if sort_order == 'desc' %}
+                        Showing Old Orders First
+                    {% else %}
+                        Showing New Orders First
+                    {% endif %}
+                </button>
+            </form>
+        </div>
+        {% if orders %}
+            {% for (order_id, order_date), items in orders.items() %}
+            <div class="order-group">
+                <div class="order-header">
+                    <h2 class="order-id">Order #{{ order_id }}</h2>
+                    <p class="order-date">{{ order_date }}</p>
+                </div>
+                {% for item in items %}
+                <div class="order-item">
+                    <div class="order-image">
+                        <img src="{{ item.image_url }}" alt="{{ item.part_name }}">
+                    </div>
+                    <div class="order-item-info">
+                        <h3 class="order-item-name">{{ item.part_name }}</h3>
+                        <div class="order-item-details">
+                            <p>Price: ${{ "%.2f"|format(item.price) }}</p>
+                            <p>Quantity: {{ item.quantity }}</p>
+                            <p>Total: ${{ "%.2f"|format(item.total) }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="order-total">
+                    <p class="total-amount">
+                        Order Total: ${{ "%.2f"|format(items|sum(attribute='total')) }}
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="order-group">
+                <p>No orders found.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

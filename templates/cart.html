@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Computer Parts Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        .cart-item-image {
+            flex: 0 0 180px;
+            height: 120px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .cart-item-details {
+            flex: 1;
+        }
+        .cart-item h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .cart-item p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .quantity-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+        }
+        .quantity-input {
+            width: 70px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            text-align: center;
+        }
+        .update-btn {
+            padding: 5px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .update-btn:hover {
+            background-color: #0069d9;
+        }
+        .remove-link {
+            color: #dc3545;
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid #dc3545;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        .remove-link:hover {
+            background-color: #f8d7da;
+        }
+        .total-section {
+            text-align: right;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .total-price {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .checkout-btn {
+            padding: 12px 30px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+        .checkout-btn:hover {
+            background-color: #218838;
+        }
+        .back-link {
+            display: inline-block;
+            color: #333;
+            text-decoration: none;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            background-color: #fff;
+        }
+        .back-link:hover {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Shopping Cart</h1>
+        <a href="{{ url_for('homepage') }}" class="back-link">← Back to Home</a>
+    </header>
+    <div class="container">
+        <div class="cart-items">
+            {% if cart_items %}
+                {% for item in cart_items %}
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <img src="{{ item.image_url }}" alt="{{ item.part_name }}">
+                    </div>
+                    <div class="cart-item-details">
+                        <h3>{{ item.part_name }}</h3>
+                        <p>Price: ${{ "%.2f"|format(item.price) }}</p>
+                        <p>Quantity: {{ item.quantity }}</p>
+                        <p>Item Total: ${{ "%.2f"|format(item.total) }}</p>
+                        <div class="quantity-controls">
+                            <form action="{{ url_for('update_cart', part_id=item.part_id) }}" method="POST">
+                                <input type="number" 
+                                       class="quantity-input"
+                                       name="quantity" 
+                                       value="{{ item.quantity }}" 
+                                       min="1" 
+                                       max="{{ item.max_quantity }}">
+                                <button type="submit" class="update-btn">Update</button>
+                            </form>
+                            <a href="{{ url_for('remove_from_cart', part_id=item.part_id) }}" 
+                               class="remove-link">Remove</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="total-section">
+                    <p class="total-price">Total Price: ${{ "%.2f"|format(total_price) }}</p>
+                    <form action="{{ url_for('checkout') }}" method="POST">
+                        <button type="submit" class="checkout-btn">Proceed to Checkout</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="cart-item" style="justify-content: center;">
+                    <p>Your cart is empty</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

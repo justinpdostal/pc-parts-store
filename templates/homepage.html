@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Parts Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+        .popular-items, .categories {
+            margin-bottom: 20px;
+        }
+        .item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .item-image {
+            flex: 0 0 200px;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item h3 {
+            margin: 0;
+            color: #333;
+            font-size: 1.2em;
+        }
+        .item p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .quantity {
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .quantity.green { color: #28a745; }
+        .quantity.yellow { color: #ffc107; }
+        .quantity.red { color: #dc3545; }
+        .search-bar {
+            margin-bottom: 20px;
+        }
+        .search-bar input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .search-bar button {
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .category-button {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 8px 15px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        .category-button:hover {
+            background-color: #f8f9fa;
+            border-color: #ccc;
+        }
+        .add-to-cart-form {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .add-to-cart-form input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            text-align: center;
+        }
+        .add-to-cart-btn {
+            padding: 5px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .add-to-cart-btn:hover {
+            background-color: #218838;
+        }
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .cart-button, .order-history-button, .logout-button {
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .cart-button {
+            background-color: #28a745;
+            color: white;
+            border: 2px solid #218838;
+        }
+        .cart-button:hover {
+            background-color: #218838;
+        }
+        .order-history-button {
+            background-color: #6c757d;
+            color: white;
+            border: 2px solid #5a6268;
+        }
+        .order-history-button:hover {
+            background-color: #5a6268;
+        }
+        .logout-button {
+            background-color: #dc3545;
+            color: white;
+            border: 2px solid #c82333;
+        }
+        .logout-button:hover {
+            background-color: #c82333;
+        }
+        .checkout-button {
+            padding: 8px 20px;
+            background-color: #007bff;
+            color: white;
+            border: 2px solid #0069d9;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .checkout-button:hover {
+            background-color: #0069d9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>D0stal's D8ta_Sh0p</h1>
+        <div class="header-buttons">
+            <a href="{{ url_for('view_cart') }}" class="cart-button">
+                Cart ({{ cart_items_count }})
+            </a>
+            <a href="{{ url_for('order_history') }}" class="order-history-button">
+                Order History
+            </a>
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+        </div>
+    </header>
+    <div class="container">
+        <div class="categories">
+            {% for category in categories %}
+                <a href="{{ url_for('category', category_id=category.category_id) }}" 
+                   class="category-button">
+                   {{ category.category_name }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <div class="search-bar">
+            <form action="{{ url_for('search') }}" method="GET">
+                <input type="text" 
+                       name="query" 
+                       placeholder="Search for parts..."
+                       required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <h2>Hot Sellers!</h2>
+    {% for item in popular_items %}
+        <div class="item">
+            <div class="item-image">
+                <img src="{{ item.image_url }}" alt="{{ item.part_name }}">
+            </div>
+            <div class="item-info">
+                <h3>{{ item.part_name }}</h3>
+                <p>Price: ${{ "%.2f"|format(item.price) }}</p>
+                <p class="quantity {{ 'green' if item.available >= 10 
+                                   else 'yellow' if item.available >= 5 
+                                   else 'red' }}">
+                    Remaining: {{ item.available }}
+                </p>
+                        <form class="add-to-cart-form" 
+                              action="{{ url_for('add_to_cart', part_id=item.part_id) }}" 
+                              method="POST">
+                            <input type="number" 
+                                   name="quantity" 
+                                   value="1" 
+                                   min="1" 
+                                   max="{{ item.available}}"
+                                   required>
+                            <button type="submit" class="add-to-cart-btn">
+                                Add to Cart
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

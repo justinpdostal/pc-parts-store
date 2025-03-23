@@ -5,7 +5,7 @@ This homework will have you develop a web store application.  **This is an indiv
 > This is an **INDIVIDUAL** project. You may not share code with other students!
 
 
-# WRITE YOUR NAME HERE
+# Justin Dostal (G47408460)
 
 ## Application Requirements
 The website should be able to display products being sold in several categories. A user visiting your web store can search for products (i.e., search for a specific item name and display that item) or display all items in a certain category. The website should display the available quantity and price for each product.
@@ -27,34 +27,34 @@ A logged in user's shopping cart can be viewed, edited, checked out or deleted. 
 You have to complete most of the requirements for a level before you qualify for the next one.
 
 ### Bare Minimum earns you 50%
-- [ ] The user can see all the products the store sells; minimum of 10 products.
-- [ ] The user can see all the products in a specific category; minimum of 3 categories.
+- [ X] The user can see all the products the store sells; minimum of 10 products.
+- [ X] The user can see all the products in a specific category; minimum of 3 categories.
 - [ ] Database schema and scripts to create and populate the tables.
-  - [ ] This must be kept in the `store_schema.sql` file.
-- [ ] Minimal web interface: web page does not look professional, minimal styling, no form checks.
+  - [X ] This must be kept in the `store_schema.sql` file.
+- [X ] Minimal web interface: web page does not look professional, minimal styling, no form checks.
 
 
 ### Base level takes you to 85% 
-- [ ] The user can search for a specific item by name.
-- [ ] The user can login, but not create a new account.
-  - [ ] Users who are not in the DB can't login.
-  - [ ] Must include a sample user named `testuser` with password `testpass`
-- [ ] The logged in user can view, add to, edit, check out or delete their cart.
-  - [ ] The cart should be stored as a session variable.
-- [ ] The database is updated when a user checks out.
-- [ ] The store doesn't let a user buy negative amounts or more than is in the inventory.
+- [X ] The user can search for a specific item by name.
+- [ X] The user can login, but not create a new account.
+  - [ X] Users who are not in the DB can't login.
+  - [X ] Must include a sample user named `testuser` with password `testpass`
+- [X ] The logged in user can view, add to, edit, check out or delete their cart.
+  - [X ] The cart should be stored as a session variable.
+- [X ] The database is updated when a user checks out.
+- [X ] The store doesn't let a user buy negative amounts or more than is in the inventory.
 
 ### Medium level takes you to 95%
-- [ ] A new user can sign up.
-- [ ] A logged in user can see his/her previous order history.
-- [ ] The front end is user friendly: website is easy and intuitive to navigate, no server error messages are presented to to user (if an error occurs, give a user friendly message).
-- [ ] Website style: products have pictures.
+- [X ] A new user can sign up.
+- [X ] A logged in user can see his/her previous order history.
+- [ X] The front end is user friendly: website is easy and intuitive to navigate, no server error messages are presented to to user (if an error occurs, give a user friendly message).
+- [X ] Website style: products have pictures.
 
 ### Prime level takes you to 100%
-- [ ] Implement client-side validation for input forms (e.g. quantity added to cart can't be negative) using Javascript.
-- [ ] The logged in user can sort its orders by date.
+- [ X] Implement client-side validation for input forms (e.g. quantity added to cart can't be negative) using Javascript.
+- [ X] The logged in user can sort its orders by date.
 - [ ] The logged in user can search for a product in his/her past orders.
-- [ ] Website inspires a professional look: has logo, product descriptions, etc.
+- [ X] Website inspires a professional look: has logo, product descriptions, etc.
 
 ## Submission
 To submit your work you must carefully do the following:
