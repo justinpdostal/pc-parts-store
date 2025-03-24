@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS order_details (
 -- Insert categories
 INSERT  INTO categories (category_name) VALUES
 ('CPU'), ('GPU'), ('Motherboard'), ('RAM'), ('Storage'),
-('PSU'), ('Cooler'), ('Monitor'), ('Keyboard'), ('Mouse');
+('PSU'), ('Cooler'), ('Monitor'), ('Keyboard'), ('Mouse'),('Specialty Items');
 
 -- Insert parts (corrected paths and filenames)
 INSERT INTO parts (part_name, category_id, price, image_url) VALUES
@@ -115,20 +115,27 @@ INSERT INTO parts (part_name, category_id, price, image_url) VALUES
 ('Razer DeathAdder V3 Pro', 10, 140.00, '/statics/images/Mouse/Razer_DeathAdder_V3_Pro.jpg'),
 ('SteelSeries Rival 5', 10, 60.00, '/statics/images/Mouse/SteelSeries_Rival_5.png'),
 ('Corsair Katar Elite Wireless', 10, 80.00, '/statics/images/Mouse/Corsair_Katar_Elite_Wireless.jpg'),
-('HyperX Pulsefire Haste', 10, 50.00, '/statics/images/Mouse/HyperX_Pulsefire_Haste.jpg');
+('HyperX Pulsefire Haste', 10, 50.00, '/statics/images/Mouse/HyperX_Pulsefire_Haste.jpg'),
+--Funsies
+('World War II Cannon', 11, 99999999.99, '/statics/images/cannon.jpg'),
+('A Dollar Bill', 11, 1.1, '/statics/images/dollar.jpg'),
+('Nothing', 11, 5, '/statics/images/nothing.jpg'),
+('Malicious Orb', 11, 12.75, '/statics/images/orbintime.webp'),
+('The Secret to Happiness', 11, 0.0, '/statics/images/outstock.jpg');
 
--- Insert inventory (example quantities)
+
 INSERT  INTO inventory (part_id, quantity, reserved) VALUES
-(1, 10, 0), (2, 5, 0), (3, 8, 0), (4, 12, 0), (5, 15, 0),
-(6, 3, 0), (7, 7, 0), (8, 10, 0), (9, 6, 0), (10, 4, 0),
-(11, 2, 0), (12, 9, 0), (13, 5, 0), (14, 7, 0), (15, 10, 0),
+(1, 10, 0), (2, 15, 0), (3, 8, 0), (4, 12, 0), (5, 15, 0),
+(6, 3, 0), (7, 7, 0), (8, 10, 0), (9, 11, 0), (10, 4, 0),
+(11, 9, 0), (12, 9, 0), (13, 5, 0), (14, 7, 0), (15, 10, 0),
 (16, 8, 0), (17, 6, 0), (18, 12, 0), (19, 4, 0), (20, 9, 0),
-(21, 7, 0), (22, 5, 0), (23, 10, 0), (24, 8, 0), (25, 6, 0),
+(21, 9, 0), (22, 5, 0), (23, 10, 0), (24, 8, 0), (25, 6, 0),
 (26, 4, 0), (27, 7, 0), (28, 9, 0), (29, 5, 0), (30, 8, 0),
 (31, 6, 0), (32, 10, 0), (33, 7, 0), (34, 5, 0), (35, 9, 0),
 (36, 8, 0), (37, 6, 0), (38, 10, 0), (39, 7, 0), (40, 5, 0),
-(41, 9, 0), (42, 6, 0), (43, 8, 0), (44, 7, 0), (45, 10, 0),
-(46, 5, 0), (47, 8, 0), (48, 6, 0), (49, 9, 0), (50, 7, 0);
+(41, 9, 0), (42, 6, 0), (43, 12, 0), (44, 7, 0), (45, 10, 0),
+(46, 5, 0), (47, 8, 0), (48, 13, 0), (49, 9, 0), (50, 7, 0),
+(51, 99, 0),(52,99,0),(53,99,0),(54,99,0),(55,0,0);
 
 INSERT INTO users (username, password, first_name, last_name) VALUES
 ('testuser', 'testpass', 'Test', 'User');

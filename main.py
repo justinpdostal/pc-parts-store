@@ -100,9 +100,7 @@ def category(category_id):
         JOIN inventory ON parts.part_id = inventory.part_id
         WHERE category_id = ?''', (category_id,)).fetchall()
     conn.close()
-    return render_template('parts.html', 
-                         parts=parts, 
-                         category_name=category['category_name'])
+    return render_template('parts.html', parts=parts, category_name=category['category_name'])
 
 @app.route('/search')
 def search():
@@ -140,9 +138,6 @@ def add_to_cart(part_id):
             session.modified = True
             conn.commit()
             flash('Added to cart', 'success')
-    except Exception as e:
-        conn.rollback()
-        flash('Error adding to cart', 'error')
     finally:
         conn.close()
     return redirect(request.referrer)
@@ -165,15 +160,16 @@ def view_cart():
             WHERE parts.part_id = ?''', (part_id,)).fetchone()
         if part:
             cart_items.append({
-    'part_id': part['part_id'],
-    'part_name': part['part_name'],
-    'price': part['price'],
-    'image_url': part['image_url'],  # Add this line
-    'quantity': quantity,
-    'total': part['price'] * quantity,
-    'max_quantity': part['quantity'] - part['reserved'] + quantity})
-           
-    total_price += part['price'] * quantity
+                'part_id': part['part_id'],
+                'part_name': part['part_name'],
+                'price': part['price'],
+                'image_url': part['image_url'],
+                'quantity': quantity,
+                'total': part['price'] * quantity,
+                'max_quantity': part['quantity'] - part['reserved'] + quantity
+            })
+            total_price += part['price'] * quantity 
+
     conn.close()
     return render_template('cart.html', cart_items=cart_items, total_price=total_price)
 
@@ -200,9 +196,6 @@ def update_cart(part_id):
             session.modified = True
             conn.commit()
             flash('Cart updated', 'success')
-    except Exception as e:
-        conn.rollback()
-        flash('Error updating cart', 'error')
     finally:
         conn.close()
     return redirect(url_for('view_cart'))
@@ -221,9 +214,6 @@ def remove_from_cart(part_id):
             session.modified = True
             conn.commit()
             flash('Item removed', 'success')
-    except Exception as e:
-        conn.rollback()
-        flash('Error removing item', 'error')
     finally:
         conn.close()
     return redirect(url_for('view_cart'))
@@ -247,9 +237,6 @@ def checkout():
         conn.commit()
         session.pop('cart', None)
         flash('Checkout successful! Thank you for your purchase.', 'success')
-    except Exception as e:
-        conn.rollback()
-        flash('Checkout failed: ' + str(e), 'error')
     finally:
         conn.close()
     return redirect(url_for('homepage'))

@@ -121,9 +121,9 @@
                 <input type="hidden" name="sort" value="{{ 'asc' if sort_order == 'desc' else 'desc' }}">
                 <button type="submit" class="sort-btn">
                     {% if sort_order == 'desc' %}
-                        Showing Old Orders First
-                    {% else %}
                         Showing New Orders First
+                    {% else %}
+                        Showing Old Orders First
                     {% endif %}
                 </button>
             </form>
