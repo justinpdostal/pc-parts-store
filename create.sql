@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS orders (
     order_id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL,
     order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    user_order_number INTEGER NOT NULL,
     FOREIGN KEY (username) REFERENCES users(username)
 );
 

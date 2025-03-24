@@ -129,10 +129,10 @@
             </form>
         </div>
         {% if orders %}
-            {% for (order_id, order_date), items in orders.items() %}
+            {% for (user_order_number, order_date), items in orders.items() %}
             <div class="order-group">
                 <div class="order-header">
-                    <h2 class="order-id">Order #{{ order_id }}</h2>
+                    <h2 class="order-id">Order #{{ user_order_number }}</h2>
                     <p class="order-date">{{ order_date }}</p>
                 </div>
                 {% for item in items %}

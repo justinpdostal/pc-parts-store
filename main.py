@@ -222,17 +222,28 @@ def remove_from_cart(part_id):
 def checkout():
     conn = get_db_connection()
     try:
-        conn.execute('''INSERT INTO orders (username)VALUES (?)''', (session['user'],))
-        
-        order_id = conn.execute('SELECT last_insert_rowid()').fetchone()[0]
     
-    
-        for part_id, quantity in session.get('cart', {}).items():
+        max_order = conn.execute('''
+            SELECT MAX(user_order_number) as max_num 
+            FROM orders 
+            WHERE username = ?''', (session['user'],)).fetchone()
+        max_order_number = max_order['max_num'] if max_order['max_num'] is not None else 0
+        next_order_number = max_order_number + 1
 
-            conn.execute('''UPDATE inventory SET quantity = quantity - ?,reserved = reserved - ? WHERE part_id = ?''', 
-                        (quantity, quantity, part_id))
-            
-            conn.execute('''INSERT INTO order_details (order_id, part_id, quantity)VALUES (?, ?, ?)''',(order_id, part_id, quantity))
+      
+        conn.execute('''
+            INSERT INTO orders (username, user_order_number) 
+            VALUES (?, ?)''', (session['user'], next_order_number))
+        order_id = conn.execute('SELECT last_insert_rowid()').fetchone()[0]
+
+        for part_id, quantity in session.get('cart', {}).items():
+            conn.execute('''
+                UPDATE inventory 
+                SET quantity = quantity - ?, reserved = reserved - ? 
+                WHERE part_id = ?''', (quantity, quantity, part_id))
+            conn.execute('''
+                INSERT INTO order_details (order_id, part_id, quantity) 
+                VALUES (?, ?, ?)''', (order_id, part_id, quantity))
         
         conn.commit()
         session.pop('cart', None)
@@ -247,14 +258,14 @@ def order_history():
     if 'user' not in session:
         return redirect(url_for('login'))
     
-    sort_order = request.args.get('sort', 'desc')  # Get sort parameter
+    sort_order = request.args.get('sort', 'desc')
     valid_orders = ['asc', 'desc']
     if sort_order not in valid_orders:
-        sort_order = 'desc'  # Default to desc if invalid value
+        sort_order = 'desc'
     
     conn = get_db_connection()
     orders = conn.execute(f'''
-        SELECT o.order_id, o.order_date,
+        SELECT o.user_order_number, o.order_date,
                p.part_name, p.price, p.image_url,
                od.quantity,
                (p.price * od.quantity) as total
@@ -266,13 +277,13 @@ def order_history():
     
     grouped_orders = {}
     for order in orders:
-        key = (order['order_id'], order['order_date'])
+        key = (order['user_order_number'], order['order_date'])
         if key not in grouped_orders:
             grouped_orders[key] = []
         grouped_orders[key].append(order)
     
     conn.close()
-    return render_template('orders.html', orders=grouped_orders,sort_order=sort_order)   
+    return render_template('orders.html', orders=grouped_orders, sort_order=sort_order)  
 
 if __name__ == '__main__':
     app.run(debug=True)
