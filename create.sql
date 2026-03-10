@@ -55,7 +55,7 @@ INSERT  INTO categories (category_name) VALUES
 ('CPU'), ('GPU'), ('Motherboard'), ('RAM'), ('Storage'),
 ('PSU'), ('Cooler'), ('Monitor'), ('Keyboard'), ('Mouse'),('Specialty Items');
 
--- Insert parts (corrected paths and filenames)
+
 INSERT INTO parts (part_name, category_id, price, image_url) VALUES
 -- CPU
 ('Intel Core i9-13900K', 1, 580.00, '/statics/images/CPU/Intel9thGenCore.jpg'),
@@ -136,7 +136,7 @@ INSERT  INTO inventory (part_id, quantity, reserved) VALUES
 (36, 8, 0), (37, 6, 0), (38, 10, 0), (39, 7, 0), (40, 5, 0),
 (41, 9, 0), (42, 6, 0), (43, 12, 0), (44, 7, 0), (45, 10, 0),
 (46, 5, 0), (47, 8, 0), (48, 13, 0), (49, 9, 0), (50, 7, 0),
-(51, 99, 0),(52,99,0),(53,99,0),(54,99,0),(55,0,0);
+(51, 99, 0), (52,99,0), (53,99,0), (54,99,0), (55,0,0);
 
 INSERT INTO users (username, password, first_name, last_name) VALUES
 ('testuser', 'testpass', 'Test', 'User');
